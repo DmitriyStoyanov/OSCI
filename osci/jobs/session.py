@@ -15,7 +15,8 @@
    You should have received a copy of the GNU General Public License
    along with OSCI.  If not, see <http://www.gnu.org/licenses/>."""
 from pyspark.sql import SparkSession, DataFrame as SparkDataFrame
-from typing import Union, List
+from pyspark.sql.types import StructType
+from typing import Union, List, Optional
 from ..utils import MetaSingleton
 from ..config import Config, FileSystemType
 
@@ -36,6 +37,22 @@ class Session(metaclass=MetaSingleton):
             self.build_session()
         return self._ssc
 
-    def load_dataframe(self, paths: Union[List[str], str], **options) -> SparkDataFrame:
-        """Return dataframe from path with given options."""
+    def load_dataframe(self, paths: Union[List[str], str], schema: Optional[StructType] = None, **options) -> SparkDataFrame:
+        """Return dataframe from path with given options.
+
+        Args:
+            paths: Path or list of paths to load from
+            schema: Optional Spark schema. If provided, will be used to avoid schema inference issues.
+            **options: Additional options to pass to Spark's read.load()
+        """
+        # Handle empty paths list
+        if isinstance(paths, list) and len(paths) == 0:
+            if schema is None:
+                raise ValueError("Cannot create empty DataFrame without schema. Please provide a schema.")
+            return self.spark_session.createDataFrame([], schema)
+
+        # If schema is provided, use it to avoid inference issues
+        if schema is not None:
+            return self.spark_session.read.schema(schema).load(paths, **options)
+
         return self.spark_session.read.load(paths, **options)

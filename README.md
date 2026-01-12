@@ -13,7 +13,7 @@ OSCI, an open source project, aiming to track and measure open source activity o
   * [Installation](#installation)
   * [Configuration](#configuration)
   * [Sample run](#sample-run)
-- [OSCI Versioning](#osci-versioning) 
+- [OSCI Versioning](#osci-versioning)
 - [License](#license)
 - [Contact Us](#contacting-us)
 
@@ -29,7 +29,7 @@ OSCI tracks two measures at each organization:
 
 ## How are commit authors linked to commercial organizations?
 
-The system uses email domain of the commit author to identify the organization. Your organization is missing in the ranking? Feel free to add your organization to the list. 
+The system uses email domain of the commit author to identify the organization. Your organization is missing in the ranking? Feel free to add your organization to the list.
 
 *Note: OSCI does not rank open source activity contributed by universities, research institutions and individual entrepreneurs.*
 
@@ -52,7 +52,7 @@ The system uses email domain of the commit author to identify the organization. 
       domains:
         - fb.com
       regex:
-    ```     
+    ```
 1) If the company has more than 1 email domain for its employees, add all of them to block `domains` (or `regex` for using regular expression). For example:
     ```yaml
     - company: Facebook
@@ -98,7 +98,7 @@ Our team will review your pull request and merge it if everything is correct.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for details on contribution process.
 
 ## QuickStart
-OSCI is deployed into Azure Cloud environment using Azure DataFactory, Azure Function and Azure DataBricks. However, the code available on GitHub does not require using of Azure Cloud. 
+OSCI is deployed into Azure Cloud environment using Azure DataFactory, Azure Function and Azure DataBricks. However, the code available on GitHub does not require using of Azure Cloud.
 Run the application from the command line using the instruction below.
 
 ### Installation
@@ -110,13 +110,18 @@ Run the application from the command line using the instruction below.
     ```shell script
          cd OSCI
     ```
+1) Setup virtual environment
+    ```shell script
+         python -m venv venv
+         source venv/bin/activate
+    ```
 1) Install requirements
     ```shell script
          pip install -r requirements.txt
    ```
 
 ### Configuration
-Create a file `local.yml` (by default this file added to .gitignore) in the directory [`osci/config/files`](osci/config/files). 
+Create a file `local.yml` (by default this file added to .gitignore) in the directory [`osci/config/files`](osci/config/files).
 A sample file [`default.yml`](osci/config/files/default.yml) is included, please don't change values in this file
 
 ### Sample run

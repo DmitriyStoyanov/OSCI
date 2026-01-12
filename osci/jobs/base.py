@@ -18,6 +18,7 @@ import logging
 
 from datetime import datetime
 from pyspark.sql import DataFrame, functions as f
+from pyspark.sql.types import StructType, StructField, StringType, TimestampType
 from typing import Type
 
 from osci.datalake import DataLake, DatePeriodType, GeneralReportFactory, Report, CompanyReportFactory, CompanyReport
@@ -39,9 +40,27 @@ class PushCommitsRankingJob:
         self.date_period_type = date_period_type
         self.report_cls: Type[Report] = self.REPORT_FACTORY().get_cls(date_period=self.date_period_type)
 
+    def _get_spark_schema(self) -> StructType:
+        """Create Spark StructType schema from PushEventsCommitsSchema."""
+        return StructType([
+            StructField(self.commits_schema.event_id, StringType(), nullable=True),
+            StructField(self.commits_schema.event_created_at, TimestampType(), nullable=True),
+            StructField(self.commits_schema.repo_name, StringType(), nullable=True),
+            StructField(self.commits_schema.org_name, StringType(), nullable=True),
+            StructField(self.commits_schema.actor_login, StringType(), nullable=True),
+            StructField(self.commits_schema.sha, StringType(), nullable=True),
+            StructField(self.commits_schema.author_name, StringType(), nullable=True),
+            StructField(self.commits_schema.author_email, StringType(), nullable=True),
+            StructField(self.commits_schema.company, StringType(), nullable=True),
+            StructField(self.commits_schema.language, StringType(), nullable=True),
+            StructField(self.commits_schema.license, StringType(), nullable=True),
+        ])
+
     def extract(self, to_date: datetime, from_date: datetime = None) -> DataFrame:
+        paths = self._get_dataset_paths(to_date, from_date)
+        spark_schema = self._get_spark_schema()
         return self.filter_df(
-            commits=Session().load_dataframe(paths=self._get_dataset_paths(to_date, from_date))
+            commits=Session().load_dataframe(paths=paths, schema=spark_schema)
         )
 
     def _get_dataset_paths(self, to_date: datetime, from_date: datetime = None):

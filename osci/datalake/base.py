@@ -246,7 +246,7 @@ class BasePublicArea(BaseDataLakeArea, abc.ABC):
         worksheet.write(6, 9, 'The top 100 is calculated using the Active Contributors metric')
         worksheet.write(7, 9, 'If two companies have equal Active Contributors, '
                               'their relative positions are determined by Total Community')
-        writer.save()
+        writer.close()
 
         self.write_bytes_to_file(path=self.get_osci_change_excel_report_path(base_report_name=sheet_name,
                                                                              report_dir_name=report_dir_name,
