@@ -27,8 +27,11 @@ log = logging.getLogger(__name__)
 def decompress_json_lines(content: bytes) -> Iterator[dict]:
     json_lines = decompress(content).decode('utf-8')
     for line in json_lines.split('\n'):
-        log.debug(f'Try to parse json: {line}')
+        if not line.strip():
+            # skip empty lines produced by trailing newlines in the archive payload
+            continue
+        # log.debug(f'Try to parse json: {line}')
         try:
-            yield json.loads(line, encoding='utf-8')
+            yield json.loads(line)
         except Exception as ex:
             log.error(f'Failed to parse json: {line}. Error: {ex}')

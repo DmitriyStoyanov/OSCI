@@ -191,7 +191,7 @@ class OSCIChangeExcelWriter:
             row += 1
 
     def save(self) -> BytesIO:
-        self.writer.save()
+        self.writer.close()
         return self.buffer
 
 
